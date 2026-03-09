@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pomodoro Focus Timer</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#0f172a;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:#1e293b;
+padding:40px;
+border-radius:12px;
+text-align:center;
+width:350px;
+}
+
+#timer{
+font-size:48px;
+margin:20px 0;
+}
+
+button{
+padding:10px 20px;
+margin:5px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+.start{
+background:#22c55e;
+color:white;
+}
+
+.reset{
+background:#ef4444;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🍅 Pomodoro Focus Timer</h2>
+
+<div id="timer">25:00</div>
+
+<button class="start" onclick="startTimer()">Start</button>
+<button class="reset" onclick="resetTimer()">Reset</button>
+
+</div>
+
+<script>
+
+let time = 1500
+let timerInterval
+
+function startTimer(){
+
+if(timerInterval) return
+
+timerInterval = setInterval(function(){
+
+let minutes = Math.floor(time/60)
+let seconds = time%60
+
+seconds = seconds < 10 ? "0"+seconds : seconds
+
+document.getElementById("timer").innerText = minutes + ":" + seconds
+
+time--
+
+if(time < 0){
+clearInterval(timerInterval)
+document.getElementById("timer").innerText = "Break Time! 🎉"
+}
+
+},1000)
+
+}
+
+function resetTimer(){
+
+clearInterval(timerInterval)
+timerInterval = null
+time = 1500
+document.getElementById("timer").innerText = "25:00"
+
+}
+
+</script>
+
+</body>
+</html>
